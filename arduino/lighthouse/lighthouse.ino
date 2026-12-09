@@ -158,9 +158,13 @@ static void taskImu(uint32_t now) {
     if (++imuFails >= IMU_MAX_FAILS) { proto_sendError("IMU"); enterState(ST_FAULT); }
     return;
   }
-  imuFails = 0;
-  if (state == ST_PLAYING && now - lastShakeMs >= SHAKE_COOLDOWN_MS && isShake(a)) {
+    imuFails = 0;
+  // טלטול נחשב רק אם הוא נמשך כמה דגימות ברצף: נגיעה או הנחה של הקופסה לא ייספרו
+  if (isShake(a)) { if (shakeCount < 255) shakeCount++; }
+  else            shakeCount = 0;
+  if (state == ST_PLAYING && shakeCount >= SHAKE_SAMPLES && now - lastShakeMs >= SHAKE_COOLDOWN_MS) {
     lastShakeMs = now;
+    shakeCount = 0;
     proto_sendShake();
   }
 }
