@@ -29,7 +29,8 @@ const uint16_t HOST_TIMEOUT_MS   = 2500;  // בלי T מהמחשב 2.5 שניו�
 const uint16_t IMU_RETRY_MS      = 1000;  // בזמן תקלה: ניסיון לחבר את החיישן מחדש כל שנייה
 const uint8_t  IMU_MAX_FAILS     = 3;     // 3 קריאות כושלות ברצף = תקלה
 const uint16_t SHAKE_COOLDOWN_MS = 2000;  // אחרי טלטול: לא מדווחים שוב במשך 2 שניות
-const uint16_t SHAKE_LIMIT_MG    = 600;   // סטייה של 0.6g מכוח הכובד = טלטול
+const uint16_t SHAKE_LIMIT_MG    = 900;   // סטייה של 0.9g מכוח הכובד = טלטול
+const uint8_t  SHAKE_SAMPLES     = 3;     // כמה דגימות ברצף מעל הסף (3 = 60ms) כדי שזה ייחשב טלטול
 
 // ---------- יעדי תגובה (לבדיקה ולדוח) ----------
 // לחיצה על מקש/כפתור -> הודעה למחשב: עד 50ms
