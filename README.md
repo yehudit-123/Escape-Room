@@ -28,8 +28,8 @@
 
 ## חלוקת העבודה
 
-- **Michal Kenig:** הקופסה. חומרה, חיווט וקושחת Arduino (`arduino/`), סימולציה ב-Wokwi, ובדיקות.
-- **Yehudit Baruchi:** המסך. דף המשחק (`screen/`): החדרים, החידות, הטיימר והצלילים.
+- **Yehudit Baruchi:** הקופסה. חומרה, חיווט וקושחת Arduino (`arduino/`), סימולציה ב-Wokwi, ובדיקות.
+- **Michal Kenig:** המסך. דף המשחק (`screen/`): החדרים, החידות, הטיימר והצלילים.
 - החוזה ביניהן הוא פרוטוקול ה-UART ב-[`docs/protocol.md`](docs/protocol.md).
 
 ## רכיבים
