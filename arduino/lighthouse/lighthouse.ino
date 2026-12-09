@@ -54,6 +54,7 @@ static bool     wirePending = false;
 static uint32_t wireEventUs = 0, wireEventMs = 0, lastWirePollMs = 0;
 static uint8_t  imuFails = 0;
 static uint32_t lastImuMs = 0, lastShakeMs = 0;
+static uint8_t  shakeCount = 0;   // כמה דגימות ברצף היו מעל הסף
 static uint32_t loopMaxUs = 0, lastLoopReportMs = 0;
 
 // ---------- מצבים ----------
