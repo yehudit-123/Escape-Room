@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "author": "Lighthouse escape room",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 200,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 460,
+      "left": 10,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot2",
+      "top": 460,
+      "left": 100,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot3",
+      "top": 460,
+      "left": 190,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad",
+      "top": 90,
+      "left": 340,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "pot1:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "pot1:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "pot1:SIG",
+      "uno:A0",
+      "green",
+      []
+    ],
+    [
+      "pot2:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "pot2:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "pot2:SIG",
+      "uno:A1",
+      "green",
+      []
+    ],
+    [
+      "pot3:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "pot3:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "pot3:SIG",
+      "uno:A2",
+      "green",
+      []
+    ],
+    [
+      "keypad:R1",
+      "uno:2",
+      "orange",
+      []
+    ],
+    [
+      "keypad:R2",
+      "uno:3",
+      "orange",
+      []
+    ],
+    [
+      "keypad:R3",
+      "uno:4",
+      "orange",
+      []
+    ],
+    [
+      "keypad:R4",
+      "uno:5",
+      "orange",
+      []
+    ],
+    [
+      "keypad:C1",
+      "uno:6",
+      "violet",
+      []
+    ],
+    [
+      "keypad:C2",
+      "uno:7",
+      "violet",
+      []
+    ],
+    [
+      "keypad:C3",
+      "uno:8",
+      "violet",
+      []
+    ],
+    [
+      "keypad:C4",
+      "uno:9",
+      "violet",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

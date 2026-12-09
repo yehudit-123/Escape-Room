@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "author": "Lighthouse escape room",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 200,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 460,
+      "left": 10,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot2",
+      "top": 460,
+      "left": 100,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot3",
+      "top": 460,
+      "left": 190,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad",
+      "top": 90,
+      "left": 340,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_red",
+      "top": 500,
+      "left": 340,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_green",
+      "top": 500,
+      "left": 420,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_blue",
+      "top": 500,
+      "left": 500,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_yellow",
+      "top": 500,
+      "left": 580,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led",
+      "top": 120,
+      "left": 300,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_lighthouse",
+      "top": 40,
+      "left": 360,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu",
+      "top": 20,
+      "left": 120,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "pot1:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "pot1:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "pot1:SIG",
+      "uno:A0",
+      "green",
+      []
+    ],
+    [
+      "pot2:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "pot2:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "pot2:SIG",
+      "uno:A1",
+      "green",
+      []
+    ],
+    [
+      "pot3:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "pot3:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "pot3:SIG",
+      "uno:A2",
+      "green",
+      []
+    ],
+    [
+      "keypad:R1",
+      "uno:2",
+      "orange",
+      []
+    ],
+    [
+      "keypad:R2",
+      "uno:3",
+      "orange",
+      []
+    ],
+    [
+      "keypad:R3",
+      "uno:4",
+      "orange",
+      []
+    ],
+    [
+      "keypad:R4",
+      "uno:5",
+      "orange",
+      []
+    ],
+    [
+      "keypad:C1",
+      "uno:6",
+      "violet",
+      []
+    ],
+    [
+      "keypad:C2",
+      "uno:7",
+      "violet",
+      []
+    ],
+    [
+      "keypad:C3",
+      "uno:8",
+      "violet",
+      []
+    ],
+    [
+      "keypad:C4",
+      "uno:9",
+      "violet",
+      []
+    ],
+    [
+      "btn_red:1.l",
+      "uno:A3",
+      "gray",
+      []
+    ],
+    [
+      "btn_red:2.l",
+      "uno:6",
+      "red",
+      []
+    ],
+    [
+      "btn_green:1.l",
+      "uno:A3",
+      "gray",
+      []
+    ],
+    [
+      "btn_green:2.l",
+      "uno:7",
+      "green",
+      []
+    ],
+    [
+      "btn_blue:1.l",
+      "uno:A3",
+      "gray",
+      []
+    ],
+    [
+      "btn_blue:2.l",
+      "uno:8",
+      "blue",
+      []
+    ],
+    [
+      "btn_yellow:1.l",
+      "uno:A3",
+      "gray",
+      []
+    ],
+    [
+      "btn_yellow:2.l",
+      "uno:9",
+      "gold",
+      []
+    ],
+    [
+      "uno:10",
+      "uno:GND.3",
+      "blue",
+      []
+    ],
+    [
+      "uno:11",
+      "uno:GND.3",
+      "red",
+      []
+    ],
+    [
+      "uno:12",
+      "uno:GND.3",
+      "gold",
+      []
+    ],
+    [
+      "uno:13",
+      "r_led:1",
+      "orange",
+      []
+    ],
+    [
+      "r_led:2",
+      "led_lighthouse:A",
+      "orange",
+      []
+    ],
+    [
+      "led_lighthouse:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "imu:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "imu:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "imu:SDA",
+      "uno:A4",
+      "teal",
+      []
+    ],
+    [
+      "imu:SCL",
+      "uno:A5",
+      "teal",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
