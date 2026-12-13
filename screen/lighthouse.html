@@ -155,7 +155,7 @@ body.quake #roomview{animation:quake .13s linear 5}
   <div id="nav"></div>
   <div id="right">
     <button id="conn">התחבר לקופסה</button>
-    <div id="timer"><small>עד השקיעה</small><div id="tvw"><span id="tvg">88:88</span><span id="tv">15:00</span></div></div>
+    <div id="timer"><small>עד השקיעה</small><div id="tvw"><span id="tvg">88:88</span><span id="tv">20:00</span></div></div>
   </div>
 </div>
 <div id="toast"></div>
@@ -230,7 +230,7 @@ const CLIP={"3": "M169,95L150,105L128,125L118,141L116,142L110,156L105,174L103,39
 </script>
 <script>
 'use strict';
-const TOTAL=900,LOW_AT=180; // 15 דקות; מ-LOW_AT שניות הטיימר והמסך נצבעים באדום
+const TOTAL=1200,LOW_AT=180; // 20 דקות; מ-LOW_AT שניות הטיימר והמסך נצבעים באדום
 const SHAKE_PENALTY=30; // כמה שניות יורדות כשהקופסה מדווחת שטלטלו את המגדלור (הודעת M)
 const S={phase:'intro',room:1,solved:[false,false,false,false,false],pots:[0,0,0],wires:[1,1,1],remaining:TOTAL,timer:null,last:{K:'-',B:'-'}};
 const $=id=>document.getElementById(id);
@@ -453,12 +453,12 @@ const room3={name:'השעונים',ok:[false,false,false],hold:null,
 const ROOM2={
  title:'מגילת השומר', // הטקסט כאן נשאר רגיל (ממנו נקבע הקוד), ועל הקיר הוא מוצג מוצפן באת-בש
  story:[
-  'שנים רבות שמרתי על האור הזה, ורק הים ידע את סודותיי.',
+  'שנים רבות שמרתי על המגדלור, ורק הים ידע את סודותיי.',
   'בכל ערב עגנתי את סירתי אל החוף בעוגנים כבדים, ובכל שחר שמעתי שחפים צועקים מעל החלון.',
   'את מי השתייה אגרתי בחביות כבדות לימי הסערה, ועל הקיר תליתי גלגלי הצלה, למי שיזדקק להם.',
   'מי שיספור את מה שהשארתי מאחוריי, לפי הסדר שבו סיפרתי, ימצא את הדרך הלאה.'],
   shown:[
-  'שנים רבות שמרתי על האור הזה, ורק הים ידע את חפקפאממ.',
+  'שנים רבות שמרתי על המגדלור, ורק הים ידע את חפקפאממ.',
   'בכל ערב עגנתי את חמגאמ אל החוף שזפרטמי כבדים, ובכל שחר שמעתי בסומי הפזדמי מעל החלון.',
   'את מי השתייה אגרתי שסשמפא כבדות לימי צחזגצ, ועל הקיר אכמאמ גלגלי הצלה, למי במעקדד להם.',
   'מי שיספור את מה שהשארתי יתספגממ, לפי הסדר שבו סיפרתי, ימצא את הדרך הלאה.'],
@@ -654,8 +654,8 @@ function lampItem(n){
 }
 function darkSvg(holes,flick){
   if(!S.p4)return '';
-  const m=holes.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#hole)"/>`).join('');
-  return `<defs><radialGradient id="hole"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#222"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="dk"><rect width="${VW}" height="${VH}" fill="#fff"/>${m}</mask></defs><rect id="dkr" width="${VW}" height="${VH}" fill="#02030a" fill-opacity=".9" mask="url(#dk)" ${flick?'class="dkf"':''}/>`;
+const m=holes.map(([x,y,r,g])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${g||'hole'})"/>`).join('');
+  return `<defs><radialGradient id="hole"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#222"/><stop offset="1" stop-color="#fff"/></radialGradient><radialGradient id="hole2"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#222"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="dk"><rect width="${VW}" height="${VH}" fill="#fff"/>${m}</mask></defs><rect id="dkr" width="${VW}" height="${VH}" fill="#02030a" fill-opacity=".9" mask="url(#dk)" ${flick?'class="dkf"':''}/>`;
 }
 function lampBlock(n){ // אחרי הפסקת החשמל: אלומות מהתקרה על המנורה ועל חפצי התמונה, כולן באותו אופן
   if(!S.p4)return '';
@@ -672,12 +672,11 @@ function room4Svg(first){
     <circle class="flick" cx="415" cy="${y+10}" r="9" fill="#ffe27a" opacity=".8" filter="url(#soft)"/></g>
    <circle cx="322" cy="${y}" r="8" fill="#222" stroke="url(#brass)" stroke-width="2.5"/><circle cx="508" cy="${y}" r="8" fill="#222" stroke="url(#brass)" stroke-width="2.5"/>`}).join('');
   return svgWrap(4,`
-  <foreignObject x="120" y="150" width="335" height="210"><div class="scrollTxt" style="--fs:23px"><h3>פתק של השומר</h3><p>${ROOM4_NOTE}</p></div></foreignObject>
+<foreignObject x="110" y="135" width="360" height="235"><div class="scrollTxt" style="--fs:21px"><h3>פתק של השומר</h3><p>${ROOM4_NOTE}</p><p>${ROOM4_PLATE}</p></div></foreignObject>
   <text x="416" y="556" text-anchor="middle" font-size="30" font-weight="700" fill="#2a1a06" style="font-family:'David','Times New Roman',serif">הגנה</text>
   <circle cx="514" cy="496" r="9" fill="#1a0d0a" stroke="#6b5a3a" stroke-width="2"/><circle class="flick" cx="514" cy="496" r="6" fill="#e22"/>
   ${wires}
-  <foreignObject x="940" y="709" width="170" height="64"><div class="plate" style="font-size:12px">${ROOM4_PLATE}</div></foreignObject>
-  ${darkSvg([[400,610,330],[1025,380,390]],first)}
+${darkSvg([[400,610,330],[1025,380,390],[288,250,340,'hole2']],first)}
   <g id="lensglow" opacity="0" style="transition:opacity 1.2s"><circle cx="1025" cy="353" r="380" fill="url(#glow)"/><circle cx="1025" cy="353" r="218" fill="#fff3c4" opacity=".35"/><circle cx="1025" cy="353" r="40" fill="#fffbe8"/></g>`);
 }
 const room4={name:'הפנס',cut:[],prev:[1,1,1],done:false,
